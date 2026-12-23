@@ -1,50 +1,81 @@
-# Car Price Predictor
+<div align="center">
 
-Project link: https://car-price-price.herokuapp.com
-Demo Video: https://youtu.be/HEaFU68WAPM
+# 🚗 Car Price Predictor ML
 
-<img src="https://github.com/rajtilakls2510/car_price_predictor/blob/master/demo.png">
+**Estimate the resale price of a used car in Pakistani Rupees (PKR)**
 
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-000000?logo=flask&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)
 
+</div>
 
-# Aim
+## 📸 Screenshots
 
-This project aims to predict the Price of an used Car by taking it's Company name, it's Model name, Year of Purchase, and other parameters.
+![Application demo](demo.png)
 
-<img src="https://github.com/rajtilakls2510/car_price_predictor/blob/master/predict.png">
+![Price prediction](predict.png)
 
-## How to use?
+## 👋 About this project
 
-1. Clone the repository
-2. Install the required packages in "requirements.txt" file.
+I built this web app to answer a simple question: **what is my used car worth?** Choose the company, model, year, fuel type and kilometres driven, and it returns an estimated price in PKR.
 
-Some packages are:
- - numpy 
- - pandas 
- - scikit-learn
+## ✨ Features
 
-3. Run the "application.py" file
-And you are good to go. 
+- Instant price estimate without reloading the page
+- Model list filtered by company
+- Clean dark design that works on desktop and mobile
 
-# Description
+## ⚙️ How it works
 
-## What this project does?
+```mermaid
+flowchart LR
+    A[Quikr car listings] --> B[Cleaning with pandas]
+    B --> C[Analysis]
+    C --> D[One-hot encoding]
+    D --> E[Linear regression]
+    E --> F[Flask app]
+    F --> G[Price in PKR]
+```
 
-1. This project takes the parameters of an used car like: Company name, Model name, Year of Purchase, Fuel Type and Number of Kilometers it has been driven.
-2. It then predicts the possible price of the car. For example, the image below shows the predicted price of our Hyundai Grand i10. 
+## 📊 Data and model
 
-<img src="https://github.com/rajtilakls2510/car_price_predictor/blob/master/predict.png">
+| Item | Detail |
+|---|---|
+| Source | Used car listings from [Quikr](https://www.quikr.com) (India) |
+| Raw data | 892 rows |
+| Cleaned data | 816 rows, 25 companies |
+| Model | Linear regression in a scikit-learn pipeline |
+| R² score | 0.76 on the first 80/20 split; 0.92 on the best of 1,000 random 90/10 splits |
 
-## How this project does?
+## 🚀 Run it locally
 
-1. First of all the data was scraped from Quikr.com (https://quikr.com) 
-Link for data: https://github.com/rajtilakls2510/car_price_predictor/blob/master/quikr_car.csv
+```bash
+git clone https://github.com/Mujahid1214/car-price-predictor-ml.git
+cd car-price-predictor-ml
+pip install -r requirements.txt
+python application.py
+```
 
-2. The data was cleaned (it was super unclean :( ) and analysed.
+Then open http://127.0.0.1:5000
 
-3. Then a Linear Regression model was built on top of it which had 0.92 R2_score.
+## 📚 What I learned
 
-Link for notebook: https://github.com/rajtilakls2510/car_price_predictor/blob/master/Quikr%20Analysis.ipynb
+- Cleaning messy real-world data
+- Building preprocessing and a model into one pipeline
+- Judging a model honestly, not by its luckiest split
+- Connecting a machine learning model to a web interface
 
-4. This project was given the form of an website built on Flask where we used the Linear Regression model to perform predictions.
+## 🔭 Future improvements
 
+The prices are based on older Indian listings converted at 1 INR = 3 PKR, so they are not Pakistani market prices. Next, I would train on Pakistani data and compare other models.
+
+## 🙏 Credits
+
+Based on [rajtilakls2510/car_price_predictor](https://github.com/rajtilakls2510/car_price_predictor), with PKR pricing and a redesigned interface. Background photo by Leiada Krözjhen on [Unsplash](https://unsplash.com/photos/a-sleek-black-sports-car-in-the-dark-CsIcSVQlQmA).
+
+## 👤 Author
+
+**Mujahid Hussain** · Full Stack AI Engineer
+[GitHub](https://github.com/Mujahid1214) · [LinkedIn](https://www.linkedin.com/in/mujahid-hussain-b20518226)
